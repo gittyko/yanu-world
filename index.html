@@ -24,11 +24,21 @@ nav a{color:#f4eaff;text-decoration:none;margin-left:22px;font-weight:600;font-s
 nav a:hover{color:var(--acid)}
 @media(max-width:700px){nav .links a:not(.cta){display:none}}
 .cta{background:var(--acid);color:#12001f!important;padding:10px 18px;border-radius:999px;opacity:1!important;box-shadow:0 0 24px #b6ff3b88}
-header{min-height:100vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 5vw 80px}
-.herobg{position:absolute;inset:0;background:url(img/hero.jpg) 30% center/cover no-repeat;transform:scale(1.1);transition:transform .2s}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#0b0418dd 30%,transparent 62%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
-@media(min-width:900px){header{place-items:center start;text-align:left}.hero{max-width:620px}.hero .btns{justify-content:flex-start}.hero .sub{margin-left:0}}
-@media(max-width:899px){header::after{background:linear-gradient(0deg,var(--bg) 15%,#0b0418cc 55%,#0b041855 100%)}header{place-items:end center}}
+header{height:100vh;min-height:640px;position:relative;overflow:hidden;text-align:center}
+.herobg{position:absolute;inset:-40px;background:url(img/bg.jpg) center/cover no-repeat;animation:zoom 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes zoom{from{scale:1}to{scale:1.12}}
+.bigtitle{position:absolute;left:0;right:0;top:13vh;z-index:2;pointer-events:none}
+.bigtitle h1{font-size:clamp(70px,17vw,260px);line-height:.85;letter-spacing:-2px}
+.yanu{position:absolute;left:50%;bottom:0;z-index:3;height:min(82vh,860px);translate:-50% 0;will-change:transform;pointer-events:none}
+.yanu img{height:100%;width:auto;display:block;filter:drop-shadow(0 0 16px #ff2fb377);animation:walk 3.2s ease-in-out infinite;transform-origin:bottom center;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-.6deg) scale(1)}25%{transform:translateY(-10px) rotate(0) scale(1.01)}50%{transform:translateY(0) rotate(.6deg) scale(1.02)}75%{transform:translateY(-10px) rotate(0) scale(1.01)}}
+.visor{position:absolute;left:28%;top:3.5%;width:44%;height:9%;border-radius:40%;background:radial-gradient(#2ff3ff,transparent 70%);mix-blend-mode:screen;animation:visor 1.6s ease-in-out infinite;opacity:.0}
+@keyframes visor{50%{opacity:.75}}
+header::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0%,#0b0418cc 18%,transparent 45%)}
+header .hero{position:absolute;left:0;right:0;bottom:6vh;z-index:5;padding:0 5vw;max-width:none}
+.hero .tag{margin-bottom:12px}.hero .sub{margin:0 auto 22px;max-width:560px;text-shadow:0 2px 12px #000}
+header .shroom{z-index:4}
+@media(max-width:700px){.bigtitle{top:15vh}.yanu{height:58vh}.bigtitle{top:12vh}.hero .sub{font-size:15px}.btn{font-size:13px;padding:13px 18px}header .shroom{display:none}}
 .hero{position:relative;z-index:2;max-width:980px}
 .tag{display:inline-block;border:1px solid var(--acid);color:var(--acid);padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
 h1{font-family:Bungee;font-size:clamp(54px,11vw,150px);line-height:.9;text-shadow:0 0 40px #ff2fb3aa}
@@ -102,10 +112,11 @@ footer .logo{font-size:34px;display:block;margin-bottom:10px}
 
 <header>
   <div class="herobg" id="herobg"></div>
-  <div class="hero wobble">
+  <div class="bigtitle" id="bigt"><h1><span class="w">YANU</span><br><span class="w w2">WORLD</span></h1></div>
+  <div class="yanu" id="yanu"><img src="img/yanu-cut.webp" alt="Yanu walking through the Shroomverse"><span class="visor"></span></div>
+  <div class="hero">
     <div class="tag">Free-roam VR arena · Torrevieja</div>
-    <h1><span class="w">YANU</span><br><span class="w w2">WORLD</span></h1>
-    <p class="sub">Put on the headset and walk into the Shroomverse: a glowing virtual forest where mushrooms are as tall as buildings and the floor breathes under your feet.</p>
+    <p class="sub">Put on the headset and walk into the Shroomverse: a glowing forest where mushrooms grow as tall as buildings.</p>
     <div class="btns"><a class="btn b1" href="#tickets">Enter the Shroomverse</a><button class="btn b2" onclick="trip()">Eat the mushroom 🍄</button></div>
   </div>
   <div class="shroom" style="left:2%;width:170px;--c:#ff2fb3;animation-delay:-1s" data-s="pink"></div>
@@ -191,7 +202,15 @@ for(let i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHei
 addEventListener('pointermove',e=>{for(let i=0;i<3;i++)P.push({x:e.clientX,y:e.clientY,r:Math.random()*3+1,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,c:pal[Math.random()*5|0],l:60})});
 (function loop(){cx.clearRect(0,0,W,H);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.y<-10)p.y=H+10;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fillStyle=p.c;cx.shadowBlur=12;cx.shadowColor=p.c;cx.globalAlpha=p.l<60?p.l/60:.8;cx.fill()}cx.globalAlpha=1;requestAnimationFrame(loop)})();
 // parallax hero
-addEventListener('pointermove',e=>{document.getElementById('herobg').style.transform=`scale(1.12) translate(${(e.clientX/innerWidth-.5)*-20}px,${(e.clientY/innerHeight-.5)*-20}px)`});
+// layered parallax: bg slow, title medium, Yanu fast; auto-drift when no pointer (phone)
+let tx=0,ty=0,cx2=0,cy2=0,lastMove=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;lastMove=performance.now()});
+(function par(t){if(performance.now()-lastMove>2500){tx=Math.sin(t/2600)*.35;ty=Math.cos(t/3400)*.2}
+cx2+=(tx-cx2)*.06;cy2+=(ty-cy2)*.06;
+document.getElementById('herobg').style.transform=`translate(${cx2*-30}px,${cy2*-20}px)`;
+document.getElementById('bigt').style.transform=`translate(${cx2*-15}px,${cy2*-10}px)`;
+document.getElementById('yanu').style.transform=`translate(${cx2*45}px,${cy2*18}px) rotateY(${cx2*8}deg)`;
+requestAnimationFrame(par)})(0);
 // trip mode
 function trip(){document.body.classList.toggle('trip');const on=document.body.classList.contains('trip');document.getElementById('tripbtn').textContent=on?'😵 SOBER UP':'🍄 TRIP MODE';
 for(let i=0;i<120;i++)P.push({x:innerWidth/2,y:innerHeight/2,r:Math.random()*5+2,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*14,c:pal[Math.random()*5|0],l:90})}
